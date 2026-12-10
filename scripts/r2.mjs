@@ -43,6 +43,9 @@ function contentTypeFor(key) {
   if (key.endsWith('.wav')) return 'audio/wav';
   if (key.endsWith('.mp3')) return 'audio/mpeg';
   if (key.endsWith('.m4a')) return 'audio/mp4';
+  if (key.endsWith('.jpg') || key.endsWith('.jpeg')) return 'image/jpeg';
+  if (key.endsWith('.png')) return 'image/png';
+  if (key.endsWith('.webp')) return 'image/webp';
   return 'application/octet-stream';
 }
 
