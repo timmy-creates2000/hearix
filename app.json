@@ -1,25 +1,38 @@
 {
   "expo": {
-    "name": "app",
-    "slug": "app",
+    "name": "Hearix",
+    "slug": "hearix",
+    "scheme": "hearix",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0F172A",
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hearix.app"
     },
     "android": {
+      "package": "com.hearix.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0F172A",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
+      "bundler": "metro",
+      "output": "single",
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-router"],
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "backgroundColor": "#0F172A",
+      "resizeMode": "contain"
     }
   }
 }
