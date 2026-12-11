@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadJSON, saveJSON } from '@/lib/storage';
 import { dayKey, lastDays } from '@/lib/format';
+import { loadUserState, saveUserState } from '@/lib/db';
+import { useAuth } from './AuthProvider';
 import type { Goal, Playlist, VoiceTone } from '@/data/types';
 
 export const STREAK_SECONDS = 120;
@@ -85,9 +87,12 @@ function computeStreak(days: Record<string, number>): number {
 }
 
 export function UserProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
   const [data, setData] = useState<UserData>(initialData);
   const [ready, setReady] = useState(false);
   const loaded = useRef(false);
+  /** User id whose account copy has been read. Saves wait for this. */
+  const synced = useRef<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -109,6 +114,33 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }, 300);
     return () => clearTimeout(timer);
   }, [data]);
+
+  // Signed in: read the copy on the account. It wins over this device.
+  useEffect(() => {
+    if (!user) {
+      synced.current = null;
+      return;
+    }
+    let alive = true;
+    const deviceLoaded = loadJSON<UserData>('user', initialData);
+    Promise.all([deviceLoaded, loadUserState(user.id)]).then(([local, remote]) => {
+      if (!alive) return;
+      if (remote) setData({ ...initialData, ...local, ...remote });
+      synced.current = user.id;
+    });
+    return () => {
+      alive = false;
+    };
+  }, [user]);
+
+  // Signed in: keep the account copy in step with this device.
+  useEffect(() => {
+    if (!user || synced.current !== user.id) return;
+    const timer = setTimeout(() => {
+      void saveUserState(user.id, data);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [data, user]);
 
   const patch = useCallback((next: Partial<UserData>) => {
     setData((prev) => ({ ...prev, ...next }));

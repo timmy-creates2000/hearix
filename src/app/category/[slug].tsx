@@ -7,9 +7,11 @@ import { AudioCard } from '@/components/AudioCard';
 import { IconButton, EmptyState } from '@/components/ui';
 import { byCategory, getCategory, type AudioItem } from '@/lib/catalog';
 import { categoryColors, colors, radius, space } from '@/theme';
+import { useCatalog } from '@/state/CatalogProvider';
 
 export default function CategoryScreen() {
   const { slug } = useLocalSearchParams<{ slug?: string }>();
+  useCatalog(); // Redraw when new rows land from Supabase.
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const category = slug ? getCategory(slug) : undefined;

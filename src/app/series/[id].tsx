@@ -11,9 +11,11 @@ import { formatMinutes } from '@/lib/format';
 import { colors, radius, space } from '@/theme';
 import { usePlayer } from '@/state/PlayerProvider';
 import { useUser } from '@/state/UserProvider';
+import { useCatalog } from '@/state/CatalogProvider';
 
 export default function SeriesScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
+  useCatalog(); // Redraw when new rows land from Supabase.
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { progressFor } = useUser();

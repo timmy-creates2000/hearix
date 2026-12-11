@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { creatorName, getItem, type AudioItem } from '@/lib/catalog';
+import { bumpPlayCount, creatorName, getItem, type AudioItem } from '@/lib/catalog';
+import { recordPlay } from '@/lib/db';
 import { useUser } from './UserProvider';
 
 const DEMO_SOURCE = require('../../assets/demo.wav');
@@ -45,6 +46,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [rate, setRateState] = useState(1);
   const [sleepEndsAt, setSleepEndsAt] = useState<number | null>(null);
   const lastSaved = useRef(0);
+  const counted = useRef<string | null>(null);
 
   const current = currentId ? getItem(currentId) ?? null : null;
 
@@ -78,6 +80,18 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const timer = setInterval(() => addListening(1), 1000);
     return () => clearInterval(timer);
   }, [status.playing, currentId, addListening]);
+
+  // A real listen is five seconds of sound. Then the database counts it.
+  useEffect(() => {
+    if (!status.playing || !currentId) return;
+    if (counted.current === currentId) return;
+    const timer = setTimeout(() => {
+      counted.current = currentId;
+      bumpPlayCount(currentId);
+      void recordPlay(currentId);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [status.playing, currentId]);
 
   useEffect(() => {
     if (!currentId) return;

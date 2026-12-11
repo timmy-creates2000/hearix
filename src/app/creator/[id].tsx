@@ -9,9 +9,11 @@ import { EmptyState, IconButton } from '@/components/ui';
 import { creatorItems, getCreator } from '@/lib/catalog';
 import { colors, radius, space } from '@/theme';
 import { useUser } from '@/state/UserProvider';
+import { useCatalog } from '@/state/CatalogProvider';
 
 export default function CreatorScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
+  useCatalog(); // Redraw when new rows land from Supabase.
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { isFollowing, toggleFollow } = useUser();

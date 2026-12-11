@@ -8,11 +8,13 @@ import { Screen, EmptyState, IconButton } from '@/components/ui';
 import { getItem, type AudioItem } from '@/lib/catalog';
 import { colors, fonts, radius, space } from '@/theme';
 import { useUser } from '@/state/UserProvider';
+import { useCatalog } from '@/state/CatalogProvider';
 
 type Tab = 'favorites' | 'playlists' | 'history';
 
 export default function LibraryScreen() {
   const router = useRouter();
+  useCatalog(); // Redraw when new rows land from Supabase.
   const { favorites, playlists, history, progressFor, createPlaylist, addToPlaylist } = useUser();
   const [tab, setTab] = useState<Tab>('favorites');
   const [creating, setCreating] = useState(false);

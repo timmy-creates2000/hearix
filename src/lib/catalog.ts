@@ -1,8 +1,71 @@
-import { categories, creators, items, series, slides } from '@/data/content';
+import {
+  categories as seedCategories,
+  creators as seedCreators,
+  items as seedItems,
+  series as seedSeries,
+  slides,
+} from '@/data/content';
 import type { AudioItem, Category, CategorySlug, Creator, Goal, Mood, PromoSlide, Series, VoiceTone } from '@/data/types';
 
-export { categories, creators, items, series, slides };
+export { slides };
 export type { AudioItem, Category, CategorySlug, Creator, Goal, Mood, PromoSlide, Series, VoiceTone };
+
+/** Rows that ship with the app. Live rows from the database win over these. */
+const SEED = {
+  items: seedItems,
+  creators: seedCreators,
+  categories: seedCategories,
+  series: seedSeries,
+};
+
+/**
+ * These arrays are shared by every screen. They are changed in place, so an
+ * import such as `import { items } from '@/lib/catalog'` always sees the
+ * newest rows without the screens asking for them again.
+ */
+export const categories: Category[] = [...seedCategories];
+export const creators: Creator[] = [...seedCreators];
+export const items: AudioItem[] = [...seedItems];
+export const series: Series[] = [...seedSeries];
+
+export type CatalogData = {
+  items?: AudioItem[];
+  categories?: Category[];
+  creators?: Creator[];
+  series?: Series[];
+};
+
+let liveRows = 0;
+
+function replace<T>(target: T[], next: T[]) {
+  target.splice(0, target.length, ...next);
+}
+
+/** Live rows first. Seed rows fill the gaps only. */
+function mergeRows<T>(seedRows: T[], live: T[], key: (row: T) => string): T[] {
+  const seen = new Set(live.map(key));
+  return [...live, ...seedRows.filter((row) => !seen.has(key(row)))];
+}
+
+/** Puts the rows from Supabase into the app. Safe to call more than once. */
+export function applyCatalog(data: CatalogData) {
+  replace(items, mergeRows(SEED.items, data.items ?? [], (row) => row.id));
+  replace(categories, mergeRows(SEED.categories, data.categories ?? [], (row) => row.slug));
+  replace(creators, mergeRows(SEED.creators, data.creators ?? [], (row) => row.id));
+  replace(series, mergeRows(SEED.series, data.series ?? [], (row) => row.id));
+  liveRows = data.items?.length ?? 0;
+}
+
+/** How many published items came from the database. */
+export function liveItemCount(): number {
+  return liveRows;
+}
+
+/** Show a play at once, before the database answers. */
+export function bumpPlayCount(id: string) {
+  const item = items.find((i) => i.id === id);
+  if (item) item.playCount += 1;
+}
 
 export function getItem(id: string): AudioItem | undefined {
   return items.find((i) => i.id === id);
@@ -47,17 +110,42 @@ export function creatorInitials(name: string): string {
 }
 
 export function daily(): AudioItem[] {
+  if (items.length === 0) return [];
   const seed = new Date().getDate();
   return [items[seed % items.length], items[(seed + 3) % items.length], items[(seed + 7) % items.length]].filter(
     (i): i is AudioItem => Boolean(i),
   );
 }
 
-export function forYou(goals: Goal[]): AudioItem[] {
-  if (goals.length === 0) return items.filter((i) => i.editorPick).slice(0, 6);
+/**
+ * Real behaviour, not just a goal list: the user's own history and the real
+ * play counts decide the order. Editor picks fill the space when data is thin.
+ */
+export function forYou(goals: Goal[], history: string[] = []): AudioItem[] {
+  const fromHistory = new Set(
+    history
+      .map(getItem)
+      .filter((i): i is AudioItem => Boolean(i))
+      .map((i) => i.categorySlug),
+  );
+  const moods = moodForGoal(goals);
+  const scored = items
+    .map((item) => {
+      let score = 0;
+      if (goals.includes(item.categorySlug as Goal)) score += 4;
+      if (fromHistory.has(item.categorySlug)) score += 2.5;
+      if (item.moods.some((m) => moods.includes(m))) score += 1;
+      if (item.editorPick) score += 0.5;
+      score += Math.min(item.playCount / 100_000, 1);
+      return { item, score };
+    })
+    .filter((entry) => entry.score >= 4)
+    .sort((a, b) => b.score - a.score);
+  if (scored.length > 0) return scored.map((entry) => entry.item);
   return items
-    .filter((i) => goals.includes(i.categorySlug as Goal) || i.moods.some((m) => moodForGoal(goals).includes(m)))
-    .sort((a, b) => b.playCount - a.playCount);
+    .filter((i) => i.editorPick)
+    .sort((a, b) => b.playCount - a.playCount)
+    .slice(0, 6);
 }
 
 function moodForGoal(goals: Goal[]): Mood[] {
@@ -82,6 +170,7 @@ export function editorPicks(): AudioItem[] {
   return items.filter((i) => i.editorPick);
 }
 
+/** Real plays from the database drive this list. */
 export function trending(): AudioItem[] {
   return [...items].sort((a, b) => b.playCount - a.playCount).slice(0, 8);
 }
@@ -105,7 +194,8 @@ export function searchItems(query: string, filters: SearchFilters = {}): AudioIt
     if (!q) return true;
     const creator = creatorName(item).toLowerCase();
     const book = item.book ? `${item.book.title} ${item.book.author}`.toLowerCase() : '';
-    const haystack = `${item.title} ${item.description} ${item.tags.join(' ')} ${item.categorySlug} ${creator} ${book}`.toLowerCase();
+    const haystack =
+      `${item.title} ${item.description} ${item.tags.join(' ')} ${item.categorySlug} ${creator} ${book}`.toLowerCase();
     return q.split(/\s+/).every((word) => haystack.includes(word));
   });
 }

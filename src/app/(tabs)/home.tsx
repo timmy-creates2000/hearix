@@ -27,11 +27,13 @@ import {
   type Series,
 } from '@/lib/catalog';
 import { formatMinutes, greeting } from '@/lib/format';
+import { useCatalog } from '@/state/CatalogProvider';
 import { usePlayer } from '@/state/PlayerProvider';
 import { useUser } from '@/state/UserProvider';
 
 export default function HomeScreen() {
   const router = useRouter();
+  useCatalog(); // Redraw when new rows land from Supabase.
   const { goals, streak, history, progressFor } = useUser();
   const { play } = usePlayer();
 
@@ -117,7 +119,7 @@ export default function HomeScreen() {
 
         <SeriesRow onPress={(s) => router.push(`/series/${s.id}`)} />
         <Row title="Continue listening" items={continueItems} onPress={openItem} />
-        <Row title="For you" items={forYou(goals).slice(0, 8)} onPress={openItem} />
+        <Row title="For you" items={forYou(goals, history).slice(0, 8)} onPress={openItem} />
         <Row title="Daily motivation" items={daily()} onPress={openItem} />
         <Row title="New releases" items={newest().slice(0, 8)} onPress={openItem} />
         <Row title="Top book summaries" items={topSummaries()} onPress={openItem} action="See all" onAction={() => router.push('/category/summaries')} />

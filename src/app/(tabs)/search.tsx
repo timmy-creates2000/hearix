@@ -11,6 +11,7 @@ import { searchItems, type SearchFilters } from '@/lib/catalog';
 import { categoryColors, colors, fonts, radius, space } from '@/theme';
 import type { Mood } from '@/data/types';
 import { useUser } from '@/state/UserProvider';
+import { useCatalog } from '@/state/CatalogProvider';
 
 const MOODS: { key: Mood; label: string }[] = [
   { key: 'stressed', label: 'Stressed' },
@@ -35,6 +36,7 @@ const LENGTHS = [
 
 export default function SearchScreen() {
   const router = useRouter();
+  const { version } = useCatalog(); // Redraw when new rows land from Supabase.
   const { width } = useWindowDimensions();
   const { recentSearches, addRecentSearch, clearRecentSearches } = useUser();
   const [query, setQuery] = useState('');
@@ -45,7 +47,7 @@ export default function SearchScreen() {
   const results = useMemo(() => {
     const list = searchItems(query, { type, maxMinutes });
     return mood ? list.filter((i) => i.moods.includes(mood)) : list;
-  }, [query, type, maxMinutes, mood]);
+  }, [query, type, maxMinutes, mood, version]);
 
   const openItem = (item: AudioItem) => router.push(`/item/${item.id}`);
   const searching = query.trim().length > 0;
