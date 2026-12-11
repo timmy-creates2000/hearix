@@ -1875,3 +1875,8 @@ Web  ERROR  [TransformError: SyntaxError: C:\Users\PC\Downloads\HEARIX\app\src\l
   5 | export async function loadJSON<T>(key: string, fallback: T): Promise<T> {
 > 6 |
     | ^]
+Web Bundled 4589ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  DEBUG  [initMessageListener]  --- receive contentScriptInitDone ---
+Web  DEBUG  [initMessageListener]  --- receive contentscript message --- {"__wallet_sent_from_content_script_msg__": true, "messageId": "AhuyIu7PAgYTjB9meeWRe", "returnValue": {"autoSignEnabled": false, "extensionId": "17a7fb93-c784-4d61-8100-948670e06b7d", "version": "1.31.0", "walletLocked": true}, "target": "inPage", "type": "functionCallResult"}
+Web  DEBUG  [initMessageListener]  --- receive contentscript message --- {"__wallet_sent_from_content_script_msg__": true, "messageId": "zFHbQ5DIcRF47LHwAJgT7", "returnValue": {"mode": "always-ask", "selection": null}, "target": "inPage", "type": "functionCallResult"}
