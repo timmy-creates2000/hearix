@@ -7,38 +7,11 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 
 Logs for your project will appear below.
-Web Bundled 3066ms node_modules\expo-router\entry.js (1378 modules)
-Web Bundled 2130ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 93ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 84ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 143ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 117ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 105ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 94ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 155ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web  WARN  GoTrueClient@sb-yrawogbjnxgtwceyvfql-auth-token:1 (2.120.0) 2026-12-10T09:26:05.173Z Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.
-Web Bundled 83ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 87ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 78ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 165ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-Web Bundled 137ms node_modules\expo-router\entry.js (1 module)
+Web Bundled 3084ms node_modules\expo-router\entry.js (1453 modules)
+Web Bundled 2187ms node_modules\expo-router\entry.js (1 module)
 Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 Web  DEBUG  [initMessageListener]  --- receive contentScriptInitDone ---
-Web  DEBUG  [postMessageToContentScript] {"args": [], "callFrom": "inPage", "funcName": "getInjectionLockdownDecision", "messageId": "HheegqOKyylBGuJvFiuAd", "moduleName": "preference", "providerCallContext": undefined, "type": "contentscriptFunctionCall"}
-Web  DEBUG  [postMessageToContentScript] {"args": [], "callFrom": "inPage", "funcName": "getExtensionInfo", "messageId": "vzAonKJjmh2KzGSp9GQpK", "moduleName": "multichainWallet", "providerCallContext": undefined, "type": "contentscriptFunctionCall"}
-Web  DEBUG  [initMessageListener]  --- receive contentscript message --- {"__wallet_sent_from_content_script_msg__": true, "messageId": "vzAonKJjmh2KzGSp9GQpK", "returnValue": {"autoSignEnabled": false, "extensionId": "17a7fb93-c784-4d61-8100-948670e06b7d", "version": "1.31.0", "walletLocked": true}, "target": "inPage", "type": "functionCallResult"}
-Web  DEBUG  [initMessageListener]  --- receive contentscript message --- {"__wallet_sent_from_content_script_msg__": true, "messageId": "HheegqOKyylBGuJvFiuAd", "returnValue": {"mode": "always-ask", "selection": null}, "target": "inPage", "type": "functionCallResult"}
-Web Bundled 594ms node_modules\expo-router\entry.js (1 module)
-Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  DEBUG  [postMessageToContentScript] {"args": [], "callFrom": "inPage", "funcName": "getInjectionLockdownDecision", "messageId": "jZ5g3lm3Swk4cR6lmU6BO", "moduleName": "preference", "providerCallContext": undefined, "type": "contentscriptFunctionCall"}
+Web  DEBUG  [postMessageToContentScript] {"args": [], "callFrom": "inPage", "funcName": "getExtensionInfo", "messageId": "HMxCL5h_phXZ2DQb2KdVf", "moduleName": "multichainWallet", "providerCallContext": undefined, "type": "contentscriptFunctionCall"}
+Web  DEBUG  [initMessageListener]  --- receive contentscript message --- {"__wallet_sent_from_content_script_msg__": true, "messageId": "HMxCL5h_phXZ2DQb2KdVf", "returnValue": {"autoSignEnabled": false, "extensionId": "17a7fb93-c784-4d61-8100-948670e06b7d", "version": "1.31.0", "walletLocked": true}, "target": "inPage", "type": "functionCallResult"}
+Web  DEBUG  [initMessageListener]  --- receive contentscript message --- {"__wallet_sent_from_content_script_msg__": true, "messageId": "jZ5g3lm3Swk4cR6lmU6BO", "returnValue": {"mode": "always-ask", "selection": null}, "target": "inPage", "type": "functionCallResult"}
